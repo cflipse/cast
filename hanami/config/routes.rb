@@ -15,6 +15,7 @@ module Cast
 
     slice :auth, at: "/auth" do
       get "/login", to: "login.index"
+      get "/callback", to: "callback.index"
     end
   end
 end
