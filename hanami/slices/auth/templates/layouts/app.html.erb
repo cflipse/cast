@@ -4,11 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cast - Auth</title>
-    <%= favicon_tag %>
-    <%= stylesheet_tag "app" %>
+    <%= tag.link(rel: "icon", src: vite_asset_path("images/favicon.ico")) %>
+
+    <%= vite_javascript_tag "application.js" %>
+    <%= vite_stylesheet_tag "application.css" %>
+    <%= vite_client_tag %>
   </head>
   <body>
-    <%= yield %>
-    <%= javascript_tag "app" %>
+    <header id="heading">
+      <h1><a href="/">cast.athas.org</a>
+    </header>
+
+    <main>
+      <%= yield %>
+    </main>
   </body>
 </html>
