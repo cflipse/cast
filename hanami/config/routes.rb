@@ -14,6 +14,7 @@ module Cast
     end
 
     slice :auth, at: "/auth" do
+      get "/login", to: "login.index"
     end
   end
 end
