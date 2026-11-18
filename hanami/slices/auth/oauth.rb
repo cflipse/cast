@@ -18,9 +18,9 @@ module Auth
       "https://accounts.google.com/o/oauth2/v2/auth?#{params}"
     end
 
-    def call(params, state:, base_url:)
-      step match_states(state, params[:state])
-      token = step fetch_tokens(params[:code], base_url)
+    def call(expected:, code:, state:, base_url:)
+      step match_states(expected, state)
+      token = step fetch_tokens(code, base_url)
 
       step profile(token)
     end

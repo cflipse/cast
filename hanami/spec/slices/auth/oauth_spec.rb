@@ -34,10 +34,8 @@ RSpec.describe Auth::OAuth, :http do
 
   describe "#call" do
     let(:state) { "abc123" }
-    let(:params) { Hash[
-      state: "abc123",
-      code: "sekret-squirrel",
-    ]}
+    let(:expected) { "abc123" }
+    let(:code) { "sekret-squirrel" }
 
     let(:body) { Hash["access_token" => "access"] }
     let(:profile) { Hash[] }
@@ -54,14 +52,14 @@ RSpec.describe Auth::OAuth, :http do
 
     context "when state does not match" do
       it "is a failure" do
-        res = oauth.call(params, state: "other", base_url:)
+        res = oauth.call(expected:, code:, state: "other", base_url:)
 
         expect(res).to be_failure
       end
     end
 
     it "posts to the googleAPI path" do
-      oauth.call(params, state:, base_url:)
+      oauth.call(expected:, code:, state:, base_url:)
 
       expect(WebMock).to have_requested(:post, token_url)
     end
@@ -72,7 +70,7 @@ RSpec.describe Auth::OAuth, :http do
       end
 
       it "is a failure" do
-        res = oauth.call(params, state:, base_url:)
+        res = oauth.call(expected:, code:, state:, base_url:)
 
         expect(res).to be_failure
       end
@@ -81,7 +79,7 @@ RSpec.describe Auth::OAuth, :http do
     it "returns the access token" do
       body["access_token"] = "access/12345"
 
-      oauth.call(params, state:, base_url:)
+      oauth.call(expected:, code:, state:, base_url:)
 
       expect(WebMock).to have_requested(:get, userinfo_url)
         .with(headers: {"Authorization" => "Bearer access/12345"})
@@ -90,13 +88,13 @@ RSpec.describe Auth::OAuth, :http do
     it "fails when the access token is missing" do
       body["access_token"] = nil
 
-      expect(oauth.call(params, state:, base_url:)).to be_failure
+      expect(oauth.call(expected:, code:, state:, base_url:)).to be_failure
     end
 
     it "extracts the profile from the response" do
       profile["email"] = "j@doe.com"
 
-      resp = oauth.call(params, state:, base_url:)
+      resp = oauth.call(expected:, code:, state:, base_url:)
       expect(resp.value!).to match("email" => "j@doe.com")
     end
   end

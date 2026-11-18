@@ -7,12 +7,14 @@ module Auth
         include Deps["oauth"]
 
         def handle(request, response)
-          state = request.flash[:oauth_state]
-
-          tokens = oauth.call(request.params, state:, base_url: request.base_url)
+          tokens = oauth.call(
+            expected: request.flash[:oauth_state],
+            state: request.params["state"],
+            code: request.params["code"],
+            base_url: request.base_url
+          )
 
           response[:tokens] = tokens
-
         end
       end
     end
