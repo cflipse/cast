@@ -17,6 +17,7 @@ module Cast
       get "/login", to: "login.index"
       get "/callback", to: "callback.index"
       get "/failure", to: "failure.index"
+      get "/logout", to: "logout.index"
     end
   end
 end
