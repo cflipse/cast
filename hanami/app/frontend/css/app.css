@@ -84,6 +84,11 @@
     flex-direction: row;
     gap: var(--spacing);
     a { text-decoration: none; font-weight: 600; }
+
+    :last-child {
+      flex-grow: 1;
+      text-align: end;
+    }
   }
 }
 
