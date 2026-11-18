@@ -44,6 +44,8 @@ services:
     volumes:
       - ./hanami:/srv/cast
       - hanami_node_modules:/srv/cast/node_modules
+    ports:
+      - 3037:3037
     environment:
       VITE_RUBY_HOST: 0.0.0.0
     command: bin/vite dev
