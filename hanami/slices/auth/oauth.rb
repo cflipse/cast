@@ -34,7 +34,7 @@ module Auth
     end
 
     def match_states(initial, received)
-      initial && (initial == received) ? Success() : Failure[:invalid_state]
+      !initial.to_s.empty? && (initial == received) ? Success() : Failure[:invalid_state]
     end
 
     def fetch_tokens(code, base_url)

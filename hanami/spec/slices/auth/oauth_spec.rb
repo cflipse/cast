@@ -50,6 +50,13 @@ RSpec.describe Auth::OAuth, :http do
         .to_return(body: ->(_){ JSON.dump(profile) }, status: 200)
     end
 
+    context "when state is empty" do
+      it "is a failure" do
+        res = oauth.call(expected: "", code:, state:, base_url:)
+        expect(res).to be_failure
+      end
+    end
+
     context "when state does not match" do
       it "is a failure" do
         res = oauth.call(expected:, code:, state: "other", base_url:)
