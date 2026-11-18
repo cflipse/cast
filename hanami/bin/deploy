@@ -534,10 +534,11 @@ module Deploy
 
     def remove(stack) = run "stack", "rm", stack
 
-    private
-
     def run(*cmd, **opts)  = Shell.run("docker", "--context", context, *cmd, **opts)
     def read(*args, **opts) = Shell.read("docker", "--context", context, *args, **opts)
+
+    private
+
     def log(...) = Shell.log(...)
 
     def running?(kind, name)
@@ -668,6 +669,15 @@ module Deploy
         end
       end
 
+      class ListStacks < Dry::CLI::Command
+        option :context, default: "cast", desc: "local docker context"
+        def call(context:)
+          swarm = Swarm.new(context)
+
+          puts swarm.run "stack", "ls"
+        end
+      end
+
       class DeployDocker < Dry::CLI::Command
         desc "deploy the current branch"
 
@@ -752,6 +762,7 @@ module Deploy
       register "secrets sync", Secrets
       register "logs", TailLogs
       register "teardown", Teardown
+      register "ls", ListStacks
     end
   end
 end
