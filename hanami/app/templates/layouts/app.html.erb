@@ -20,6 +20,16 @@
       <%= link_to "burnt world of athas", "https://athas.org" %>
       <%= link_to "arena", "https://arena.athas.org" %>
       <%= link_to "podcasts", "/" %>
+
+      <span>
+        <% if current_user %>
+          <i class="bi bi-person-fill"></i>
+          <%= current_user.display_name %>
+          <%= link_to "logout", routes.path(:auth_logout) %>
+        <% else %>
+          <%= link_to "login", routes.path(:auth_login) %>
+        <% end %>
+      </span>
     </nav>
 
     <main>

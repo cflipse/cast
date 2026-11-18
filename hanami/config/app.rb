@@ -4,6 +4,17 @@ require "hanami"
 
 module Cast
   class App < Hanami::App
+
+    config.shared_app_component_keys += [
+      "http",
+      "warden",
+    ]
+
+
+    config.inflections do |inflect|
+      inflect.acronym "OAuth"
+    end
+
     environment(:development) do
       require "vite_ruby" 
 
@@ -26,6 +37,18 @@ module Cast
         urls: ["/vite"],
         root: config.actions.public_directory,
         header_rules: [[:all, {"cache-control" => "public, max-age=31536000, immutable"}]]
+    end
+
+    config.actions.sessions = :cookie, {
+      key: "cast.session",
+      secret: settings.session_secret,
+      expire_after: 60*60*24*365,  # 1 year
+    }
+
+    require "warden"
+    config.middleware.use Warden::Manager do |warden|
+      warden.default_strategies :oauth
+      warden.failure_app = ->(env) { Auth::Slice["actions.failure.index"].call(env) }
     end
   end
 end

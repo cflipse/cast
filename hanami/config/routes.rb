@@ -12,5 +12,12 @@ module Cast
 
     slice :admin, at: "/admin" do
     end
+
+    slice :auth, at: "/auth" do
+      get "/login", to: "login.index", as: :login
+      get "/callback", to: "callback.index"
+      get "/failure", to: "failure.index"
+      get "/logout", to: "logout.index", as: :logout
+    end
   end
 end
