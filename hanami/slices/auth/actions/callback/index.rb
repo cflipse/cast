@@ -4,17 +4,10 @@ module Auth
   module Actions
     module Callback
       class Index < Auth::Action
-        include Deps["oauth"]
-
         def handle(request, response)
-          tokens = oauth.call(
-            expected: request.flash[:oauth_state],
-            state: request.params["state"],
-            code: request.params["code"],
-            base_url: request.base_url
-          )
+          request.env["warden"].authenticate!(:oauth)
 
-          response[:tokens] = tokens
+          response.redirect_to "/"
         end
       end
     end

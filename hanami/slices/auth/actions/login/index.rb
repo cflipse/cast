@@ -5,8 +5,8 @@ module Auth
     module Login
       class Index < Auth::Action
         def handle(request, response)
-          response[:host] = request.base_url
-          response[:oauth_state] = response.flash[:oauth_state] = SecureRandom.hex
+          request.env["warden"].authenticate!(:oauth)
+          response.redirect_to "/"
         end
       end
     end

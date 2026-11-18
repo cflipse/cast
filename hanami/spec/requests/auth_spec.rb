@@ -9,15 +9,14 @@ RSpec.describe "Authentication", :db, type: :request do
     expect(page).to have_text(profile.display_name)
   end
 
-  it "links to google oauth" do
+  it "redirects to google oauth" do
     get "/auth/login"
-    page = Capybara.string(last_response.body)
 
-    link  = page.find_link("Login via Google")[:href]
-    query = Rack::Utils.parse_query(URI(link).query)
+    uri = URI(last_response.location)
 
-    expect(query).to include("redirect_uri" => "http://example.org/auth/callback")
+    aggregate_failures do
+      expect(uri.host).to eq("accounts.google.com")
+      expect(uri.path).to eq("/o/oauth2/v2/auth")
+    end
   end
-
-
 end
