@@ -15,6 +15,9 @@ module Cast
       inflect.acronym "OAuth"
     end
 
+    config.actions.content_security_policy[:img_src] += " #{settings.spaces_host}"
+    config.actions.content_security_policy[:media_src] += " #{settings.spaces_host}"
+
     environment(:development) do
       require "vite_ruby" 
 

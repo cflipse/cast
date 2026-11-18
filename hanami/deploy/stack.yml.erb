@@ -11,6 +11,7 @@ services:
       HANAMI_ENV: production
       REDIS_URL: redis://redis:6379
       DATABASE_URL: sqlite:///data/cast.sqlite
+      SPACES_HOST: https://casts.nyc3.digitaloceanspaces.com/
     volumes:
       - type: bind
         source: <%= root_dir %>/<%= deployment %>/data
