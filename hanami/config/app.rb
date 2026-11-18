@@ -48,7 +48,7 @@ module Cast
     require "warden"
     config.middleware.use Warden::Manager do |warden|
       warden.default_strategies :oauth
-      warden.failure_app = -> { AuthFailure::Show.new.call it }
+      warden.failure_app = ->(env) { Auth::Slice["actions.failure.index"].call(env) }
     end
   end
 end
