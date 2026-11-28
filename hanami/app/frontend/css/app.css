@@ -133,6 +133,37 @@ body > main {
   }
 }
 
+@layer components {
+  article.episode {
+
+    > .description,
+    > .show-notes,
+    > header {
+      margin: var(--flow) var(--spacing);
+    }
+
+    > audio {
+      width: 50%;
+      transform: scale(2);
+      transform-origin: left center;
+
+      position: sticky;
+      top: 0;
+      bottom: 0;
+    }
+
+    h1,h2,h3,h4,h5 {
+      margin-block: var(--flow) var(--spacing);
+      font-weight: 700;
+    }
+    p { margin-block: var(--spacing) }
+
+    ul {
+      margin-left: calc(var(--spacing) * 2);
+    }
+  }
+}
+
 @layer utility {
   .flex-col {
     display: flex;

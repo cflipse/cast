@@ -1,9 +1,19 @@
 <%= podcast.header %>
 
-<article>
-  <h1><%= episode.name %></h1>
+<article class="episode">
+  <header>
+    <h2><%= episode.title %></h2>
+  </header>
+
+  <section class="description">
+    <%= episode.description %>
+  </section>
 
   <% if episode.audio %>
     <%= audio_tag episode.audio_url, controls: true %>
   <% end %>
+
+  <section class="show-notes">
+    <%= episode.show_notes %>
+  </section>
 </article>
