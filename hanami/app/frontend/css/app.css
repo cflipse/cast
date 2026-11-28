@@ -10,6 +10,7 @@
   --menu-gradient: linear-gradient(var(--sand), #806529);
   --darksand: #c9b382;
   --spacing: 1rem;
+  --flow: 2.5rem;
 }
 
 @layer base {
@@ -104,11 +105,14 @@ body {
 body > main {
   background-color: #fff;
   padding-top: 1rem;
-
-  > article { padding-inline: 1rem; }
 }
 
 @layer components {
+  main > .podcast {
+    padding-inline: 1rem;
+    + .podcast { margin-top: var(--flow) }
+  }
+
   .podcast {
     display: flex;
     flex-direction: row;
@@ -120,8 +124,6 @@ body > main {
   article.podcast {
     box-shadow: 0 0.5rem 1rem -3px #0000001a;
     padding-bottom: var(--spacing);
-
-    margin-bottom: 2rem;
   }
 
   .podcast-episodes article {
