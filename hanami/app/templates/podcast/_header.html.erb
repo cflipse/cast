@@ -1,0 +1,28 @@
+<article class="podcast">
+  <div><%= image_tag podcast.image_url if podcast.image %></div>
+  <section class="flex-col g-1">
+    <header>
+      <h1><%= podcast.name %></h1>
+
+      <div>
+        <%= link_to routes.path(:podcast, id: "#{podcast.slug}.rss"), class: "icon-link" do %>
+          <i class="bi bi-rss-fill"></i> Feed
+        <% end %>
+      </div>
+    </header>
+
+
+    <%= podcast.description %>
+
+    <div>
+      <strong>Hosted by:</strong>
+      <ul class="flex-list">
+        <% podcast.hosts.each do |host| %>
+          <li><%= host.display_name %>
+        <% end %>
+      </ul>
+    </div>
+  </section>
+
+</article>
+

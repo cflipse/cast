@@ -5,7 +5,14 @@ module Cast
     module Episode
       class Show < Cast::View
 
-        include Deps["repos.episode_repo"]
+        include Deps[
+          "repos.podcast_repo",
+          "repos.episode_repo",
+        ]
+
+        decorate :podcast do |podcast_id:|
+          podcast_repo.by_slug(podcast_id)
+        end
 
         decorate :episode do |id:|
           episode_repo.find(id)
