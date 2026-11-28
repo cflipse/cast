@@ -16,7 +16,7 @@ module Cast
 
       def by_slug(slug)
         root.where(slug:)
-          .combine(:episodes)
+          .combine(:episodes, :hosts)
           .node(:episodes) { |eps| eps.published }
           .one
       end

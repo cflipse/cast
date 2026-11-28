@@ -9,7 +9,7 @@ module Cast
           "repos.episode_repo",
         ]
 
-        expose :podcast do |id:|
+        decorate :podcast do |id:|
           podcast_repo.by_slug(id)
         end
 
