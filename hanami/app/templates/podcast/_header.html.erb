@@ -2,7 +2,7 @@
   <div><%= image_tag podcast.image_url if podcast.image %></div>
   <section class="flex-col g-1">
     <header>
-      <h1><%= podcast.name %></h1>
+      <h1><%= link_to podcast.name, routes.path(:podcast, id: podcast.slug) %></h1>
 
       <div>
         <%= link_to routes.path(:podcast, id: "#{podcast.slug}.rss"), class: "icon-link" do %>
@@ -10,7 +10,6 @@
         <% end %>
       </div>
     </header>
-
 
     <%= podcast.description %>
 
@@ -22,7 +21,7 @@
         <% end %>
       </ul>
     </div>
+    <%= yield if block_given? -%>
   </section>
-
 </article>
 
