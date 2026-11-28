@@ -1,4 +1,4 @@
-@layer reset, base, components, utility;
+@layer reset, base, layout, components, utility;
 
 @import "./fonts.css";
 @import "./reset.css";
@@ -22,8 +22,41 @@
   }
 
   body {
+    color: #000;
+    font-family: sans-serif;
+  }
+
+  body > main {
+    background-color: #fff;
+    padding-top: 1rem;
+  }
+}
+
+/* The overall grid layout */
+@layer layout {
+
+  body {
+    display: grid;
+    /* masthead, navbar, main, footer */
+    grid-template-rows: fit-content(3rem) fit-content(2rem) 1fr fit-content(2rem);
+
     max-width: 90rem;
     margin-inline: auto;
+  }
+
+  body > main {
+    display: grid;
+
+    grid-template-columns:
+      [full-start] 2.5rem
+      [content-start] 1fr [content-end]
+      2.5rem [full-end];
+
+    > * { 
+      grid-column: content;
+    }
+
+    > article.podcast { grid-column: full; }
   }
 }
 
@@ -94,25 +127,7 @@
   }
 }
 
-body {
-  color: #000;
-  font-family: sans-serif;
-
-  display: grid;
-  grid-template-rows: fit-content(3rem) fit-content(2rem) 1fr fit-content(2rem);
-}
-
-body > main {
-  background-color: #fff;
-  padding-top: 1rem;
-}
-
 @layer components {
-  main > .podcast {
-    padding-inline: 1rem;
-    + .podcast { margin-top: var(--flow) }
-  }
-
   .podcast {
     display: flex;
     flex-direction: row;
@@ -127,9 +142,7 @@ body > main {
   }
 
   .podcast-episodes article {
-    margin: calc(var(--spacing) * 2) var(--spacing);
     h3 { font-weight: 700; font-size: 1.75rem; }
-
   }
 }
 
