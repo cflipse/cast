@@ -13,7 +13,7 @@ module Cast
           podcast_repo.by_slug(id)
         end
 
-        expose :episodes do |podcast|
+        decorate :episodes do |podcast|
           episode_repo.published(podcast_id: podcast.id)
         end
       end
