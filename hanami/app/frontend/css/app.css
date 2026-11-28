@@ -46,17 +46,24 @@
 
   body > main {
     display: grid;
+    gap: var(--spacing);
 
     grid-template-columns:
       [full-start] 2.5rem
-      [content-start] 1fr [content-end]
+      [content-start] [image-start] 28rem [image-end]
+      [description-start] 1fr [description-end] [content-end]
       2.5rem [full-end];
 
-    > * { 
-      grid-column: content;
-    }
+    > article.podcast {
+      display: grid;
+      grid-template-columns: subgrid;
 
-    > article.podcast { grid-column: full; }
+      grid-column: full;
+
+      div:first-child { grid-column: image }
+      > section { grid-column: description }
+
+    }
   }
 }
 
@@ -129,10 +136,6 @@
 
 @layer components {
   .podcast {
-    display: flex;
-    flex-direction: row;
-    gap: var(--spacing);
-
     img { max-width: 28rem; }
   }
 
