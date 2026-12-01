@@ -448,7 +448,10 @@ module Deploy
       container_id = read("ps", "--filter", "name=#{name}", "--format", "{{.ID}}")
         .lines(chomp: true).first
 
-      abort "No running #{name}.  Deploy it first" unless container_id
+      unless container_id
+        stderr.puts "No running #{name}.  Deploy it first"
+        throw :exit, 1
+      end
 
       log "running in #{name}: #{args.join(' ')} "
       run "exec", container_id, name, *args
@@ -581,7 +584,7 @@ module Deploy
         argument :name, default: Git.branch, desc: "subdomain to deploy to [defaults to branch]"
         option :context, default: "cast", desc: "local docker context"
 
-        def call(context:, name: nil, args: [])
+        def call(context:, name:)
           slug = name.downcase.gsub(/[^[:alnum:]]/, '-')
           config = Config.for(name, slug:)
           swarm = Swarm.new(context)
@@ -646,7 +649,7 @@ module Deploy
         argument :name, default: Git.branch, desc: "subdomain to deploy to [defaults to branch]"
         option :context, default: "cast", desc: "local docker context"
 
-        def call(name:, context:, args:[])
+        def call(name:, context:)
           slug = name.downcase.gsub(/[^[:alnum:]]/, '-')
           config = Config.for(name, production: false, slug:)
           swarm = Swarm.new(context)
@@ -684,7 +687,7 @@ module Deploy
         argument :name, default: Git.branch, desc: "subdomain to deploy to [defaults to branch]"
         option :context, default: "cast", desc: "local docker context"
 
-        def call(name:, context:, args: [])
+        def call(name:, context:)
           slug = name.downcase.gsub(/[^[:alnum:]]/, '-')
           config = Config.for(name, production: false, slug:)
           swarm = Swarm.new(context)
@@ -725,7 +728,7 @@ module Deploy
 
       class Version < Dry::CLI::Command
         desc "show current version"
-        def call(*) = puts "0.1.0"
+        def call = puts "0.1.0"
       end
 
       class Bootstrap < Dry::CLI::Command
