@@ -2,13 +2,15 @@
 
 source "https://rubygems.org"
 
-gem "hanami", "~> 3.0.0"
-gem "hanami-assets", "~> 3.0.0"
-gem "hanami-action", "~> 3.0.0"
-gem "hanami-db", "~> 3.0.0"
-gem "hanami-mailer", "~> 3.0.0"
-gem "hanami-router", "~> 3.0.0"
-gem "hanami-view", "~> 3.0.0"
+HANAMI_VERSION= "3.1.0.rc"
+
+gem "hanami", "~> #{HANAMI_VERSION}"
+gem "hanami-assets", "~> #{HANAMI_VERSION}"
+gem "hanami-action", "~> #{HANAMI_VERSION}"
+gem "hanami-db", "~> #{HANAMI_VERSION}"
+gem "hanami-mailer", "~> #{HANAMI_VERSION}"
+gem "hanami-router", "~> #{HANAMI_VERSION}"
+gem "hanami-view", "~> #{HANAMI_VERSION}"
 
 gem "dry-cli"
 gem "dry-types", "~> 1.7"
@@ -35,7 +37,7 @@ gem "vite_ruby"
 gem "warden"
 
 group :development do
-  gem "hanami-webconsole", "~> 3.0.0"
+  gem "hanami-webconsole", "~> #{HANAMI_VERSION}"
 end
 
 group :development, :test do
@@ -54,11 +56,11 @@ group :cli do
 end
 
 group :cli, :development do
-  gem "hanami-reloader", "~> 3.0.0"
+  gem "hanami-reloader", "~> #{HANAMI_VERSION}"
 end
 
 group :cli, :development, :test do
-  gem "hanami-rspec", "~> 3.0.0"
+  gem "hanami-rspec", "~> #{HANAMI_VERSION}"
 end
 
 group :test do
