@@ -10,7 +10,7 @@ RSpec.feature "guests viewing an episode" do
     # click_on episode.title # todo: implement title!
     click_on episode.name
 
-    expect(page).to have_selector("h1", text: episode.name)
+    expect(page).to have_selector("h2", text: episode.name)
 
     #expect(page).to have_selector("audio[src='#{episode.audio_url}']")
   end
