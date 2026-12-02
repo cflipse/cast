@@ -291,6 +291,7 @@ module Deploy
     def migrate(swarm, config, secrets, remote)
       swarm.action "migrate-#{config.slug}",
         "--env", "RACK_ENV=production",
+        "--env", "HANAMI_ENV=production",
         "--env", "DATABASE_URL=sqlite:///data/cast.sqlite",
         "--secret", "source=#{secrets},target=env",
         "--mount", "type=bind,source=#{Remote.path config.slug}/data,destination=/data",
