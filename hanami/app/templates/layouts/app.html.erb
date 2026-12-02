@@ -38,7 +38,7 @@
 
     <footer>
       <% if current_user&.admin %>
-        <%= link_to "#", class: "icon-link" do %>
+        <%= link_to routes.path(:new_admin_profile), class: "icon-link" do %>
           <i class="bi-person"></i> New Profile
         <% end %>
       <% end %>

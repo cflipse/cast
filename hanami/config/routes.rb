@@ -11,6 +11,7 @@ module Cast
     get "/up", to: "health.show"
 
     slice :admin, at: "/admin" do
+      resources :profiles
     end
 
     slice :auth, at: "/auth" do
