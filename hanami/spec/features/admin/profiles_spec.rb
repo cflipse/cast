@@ -1,7 +1,7 @@
 RSpec.describe "Administering a profile" do
-  scenario "create a new profile" do
+  scenario "create a new profile", :db, type: :feature do
     pending "todo"
-    login_as FactoryBot.create :profile, :admin
+    login_as Factory[:profile, :admin]
 
     visit "/"
 
