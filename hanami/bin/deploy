@@ -708,6 +708,7 @@ module Deploy
       end
 
       class TailLogs < Dry::CLI::Command
+        argument :name, default: Git.branch, desc: "subdomain to deploy to [defaults to branch]"
         option :context, default: "cast", desc: "local docker context"
         option :follow, default: false, type: :boolean, aliases: ["-f"]
         option :service, default: "app"
@@ -715,8 +716,9 @@ module Deploy
         option :since, default: "10m", aliases: ["-s"]
 
 
-        def call(context:, follow:, service:, tail:, since:)
-          config = Config.for("staging")
+        def call(name:, context:, follow:, service:, tail:, since:)
+          slug = name.downcase.gsub(/[^[:alnum:]]/, '-')
+          config = Config.for(name, slug:)
 
           cmd = ["docker", "--context", context, "service", "logs", "--timestamps",
                  "--tail", tail, "--since", since, "#{config.stack}_#{service}"]
