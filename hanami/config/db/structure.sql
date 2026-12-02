@@ -1,15 +1,6 @@
-CREATE TABLE "schema_migrations"("version" varchar NOT NULL PRIMARY KEY);
-CREATE TABLE "ar_internal_metadata"(
-  "key" varchar NOT NULL PRIMARY KEY,
-  "value" varchar,
-  "created_at" datetime(6) NOT NULL,
-  "updated_at" datetime(6) NOT NULL
-);
 CREATE TABLE _litestream_seq(id INTEGER PRIMARY KEY, seq INTEGER);
 CREATE TABLE _litestream_lock(id INTEGER);
-CREATE TABLE `cast_schema_migrations`(
-  `filename` varchar(255) NOT NULL PRIMARY KEY
-);
+CREATE TABLE `schema_migrations`(`filename` varchar(255) NOT NULL PRIMARY KEY);
 CREATE TABLE `podcasts`(
   `id` INTEGER DEFAULT(NULL) NOT NULL PRIMARY KEY AUTOINCREMENT,
   `uuid` varchar(255) DEFAULT(NULL) NULL,
@@ -81,6 +72,6 @@ CREATE INDEX `index_podcast_hosts_on_profile_id` ON `podcast_hosts`(
 CREATE INDEX `index_podcast_hosts_on_podcast_id` ON `podcast_hosts`(
   `podcast_id`
 );
-INSERT INTO cast_schema_migrations (filename) VALUES
+INSERT INTO schema_migrations (filename) VALUES
 ('20260728164117_initial.rb'),
 ('20260729141803_timestamps.rb');
