@@ -13,6 +13,7 @@
   <body>
     <%= render "shared/heading" %>
     <main>
+      <%= tag.div { flash[:notice] } if flash[:notice] %>
       <%= yield %>
     </main>
     <%= vite_javascript_tag "admin.js" %>
