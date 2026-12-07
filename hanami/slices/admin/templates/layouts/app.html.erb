@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cast - Admin</title>
-    <%= favicon_tag %>
-    <%= stylesheet_tag "app" %>
+
+    <%= tag.link(rel: "icon", href: vite_asset_path("images/favicon.ico")) %>
+
+    <%= vite_stylesheet_tag "admin.css" %>
+    <%= vite_client_tag %>
   </head>
   <body>
-    <%= yield %>
-    <%= javascript_tag "app" %>
+    <%= render "shared/heading" %>
+    <main>
+      <%= yield %>
+    </main>
+    <%= vite_javascript_tag "admin.js" %>
   </body>
 </html>

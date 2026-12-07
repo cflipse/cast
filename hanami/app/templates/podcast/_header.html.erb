@@ -1,7 +1,7 @@
 <article class="podcast">
   <div><%= image_tag podcast.image_url if podcast.image %></div>
   <section class="flex-col g-1">
-    <header>
+    <header class="flex g-1">
       <h1><%= link_to podcast.name, routes.path(:podcast, id: podcast.slug) %></h1>
 
       <div>

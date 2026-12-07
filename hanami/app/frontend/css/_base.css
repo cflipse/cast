@@ -1,0 +1,60 @@
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--header-fonts);
+    color: var(--header-color);
+
+    a { text-decoration: none; }
+  }
+
+  body {
+    color: #000;
+    font-family: sans-serif;
+
+    display: grid;
+    grid-template-rows: fit-content(3rem) fit-content(2rem) 1fr fit-content(2rem);
+
+    > header {
+      background: url('../images/ds_logo_crop.png') no-repeat right bottom;
+
+      min-height: 100px;
+
+      /* position the masthead next to the page */
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      color: var(--header-color);
+
+      > h1 {
+        font-size: 4rem;
+        text-shadow: 0.1rem 0.1rem .1em #000;
+      }
+    }
+
+    > main {
+      background-color: #fff;
+      padding-top: 1rem;
+    }
+
+    > footer {
+      background-color: #ddd;
+      padding: var(--spacing);
+    }
+  }
+
+  #sitenav {
+    background: var(--menu-gradient);
+    padding: 0.5rem 1rem;
+
+    display: flex;
+    flex-direction: row;
+    gap: var(--spacing);
+    a { text-decoration: none; font-weight: 600; }
+
+    :last-child {
+      flex-grow: 1;
+      text-align: end;
+    }
+  }
+
+
+}

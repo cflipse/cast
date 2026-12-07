@@ -1,12 +1,15 @@
 <% podcasts.each do |cast| %>
   <%= cast.header do %>
     <% if cast.latest_episode %>
-      <header class="flex-col">
-        <h3>Latest Episode</h3>
+      <header>
+        <h3>Latest Episode:</h3>
 
+        <h4>
         <%= link_to cast.latest_episode.name,
           routes.path(:episode, podcast_id: cast.slug, id: cast.latest_episode.slugs.first) %>
+        </h4>
       </header>
+
 
       <%= cast.episode_description %>
 

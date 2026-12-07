@@ -1,0 +1,14 @@
+@layer reset, base, layout, components, utility;
+
+@import "./fonts.css";
+@import "./reset.css";
+
+@import "./_variables.css";
+@import "./_base.css";
+@import "utility.css";
+
+@layer layout {
+  body {
+    margin-inline: 4rem; 
+  }
+}
