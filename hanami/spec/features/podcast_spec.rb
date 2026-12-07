@@ -4,7 +4,7 @@ RSpec.feature "/podcasts/:id" do
 
   let(:podcasts) { Cast::App["repos.podcast_repo"] }
 
-  it "loads the podcast" do
+  it "loads the podcast", :db do
     Factory[:podcast, name: "Bone, Stone & Obsidian"]
     visit "/"
 
@@ -17,7 +17,7 @@ RSpec.feature "/podcasts/:id" do
     #
   end
 
-  it "provides a list of all published episodes" do
+  it "provides a list of all published episodes", :db do
     day = 60 * 60 * 24  # seconds in a day
     podcast = Factory[:podcast, name: "Bone, Stone & Obsidian"]
 
