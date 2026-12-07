@@ -1,1 +1,48 @@
-<h1>Admin::Views::Profiles::New</h1>
+<h1>New Profile</h1>
+
+<%= form_for :profile do |f| %>
+  <div>
+  <%= f.label :display_name %>
+  <%= f.text_field :display_name %>
+  </div>
+
+  <div>
+    <%= f.label :login %>
+    <%= f.text_field :login %>
+  </div>
+
+  <div>
+    <%= f.label :email %>
+    <%= f.text_field :email %>
+  </div>
+
+  <div>
+    <%= f.label :bio %>
+    <%= f.text_area :bio, rows: 3 %>
+    <div class="hint">
+      brief presenter biography.  We'll show this someday
+    </div>
+  </div>
+
+  <div>
+    <%= f.label "May admin" %>
+    <span>
+      <%= f.check_box "BSO" %>
+      <%= f.label "BSO" %>
+
+      <%= f.check_box :one_world %>
+      <%= f.label "One World" %>
+    </span>
+  </div>
+
+  <div class="actions">
+    <span>
+    <%= f.button class: "btn" do %>
+      Create Profile
+    <% end %>
+
+    <%= link_to "Cancel", "/", class: "btn" %>
+    </span>
+  </div>
+
+<% end %>
