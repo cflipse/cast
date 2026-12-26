@@ -2,15 +2,15 @@
 
 source "https://rubygems.org"
 
-HANAMI_VERSION= "3.1.0.rc"
+HANAMI_VERSION= "3.1.0.rc1"
 
-gem "hanami", "~> #{HANAMI_VERSION}"
-gem "hanami-assets", "~> #{HANAMI_VERSION}"
-gem "hanami-action", "~> #{HANAMI_VERSION}"
-gem "hanami-db", "~> #{HANAMI_VERSION}"
-gem "hanami-mailer", "~> #{HANAMI_VERSION}"
-gem "hanami-router", "~> #{HANAMI_VERSION}"
-gem "hanami-view", "~> #{HANAMI_VERSION}"
+gem "hanami", "#{HANAMI_VERSION}"
+gem "hanami-assets", "#{HANAMI_VERSION}"
+gem "hanami-action", "#{HANAMI_VERSION}"
+gem "hanami-db", "#{HANAMI_VERSION}"
+gem "hanami-mailer", "#{HANAMI_VERSION}"
+gem "hanami-router", "#{HANAMI_VERSION}"
+gem "hanami-view", "#{HANAMI_VERSION}"
 
 gem "dry-cli"
 gem "dry-types", "~> 1.7"
