@@ -1,0 +1,32 @@
+@layer base {
+  form {
+    display: grid;
+    width: 100%;
+    margin-top: var(--spacing);
+
+    grid-template-columns: max-content 1fr;
+    gap: var(--spacing);
+
+    label {
+      font-weight: bold;
+      text-align: end;
+      padding-top: 
+    }
+
+    textarea { field-sizing: initial; }
+
+    .hint { grid-column: 2; }
+    .actions { grid-column: 2; }
+
+    > div {
+      grid-column: 1/-1;
+      display: grid;
+      grid-template-columns: subgrid;
+
+      > label {
+        /* TODO: gotta be a better way to work this line alignment */
+        margin-top: 0.2rem;
+      }
+    }
+  }
+}
