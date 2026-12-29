@@ -25,6 +25,7 @@ module Cast
               .changeset(:update, request.params[:profile])
               .commit
 
+            response.flash[:notice] = "Updated your profile"
             response.redirect_to routes.path(:edit_profile)
           else
             response.status = 422

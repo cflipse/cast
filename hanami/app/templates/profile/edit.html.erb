@@ -5,6 +5,8 @@
   <div>
     <%= f.label :display_name %>
     <%= f.text_field :display_name %>
+
+    <%= error_tag(:profile, :display_name) %>
   </div>
 
   <div>
@@ -18,6 +20,7 @@
     <div class="hint">
       brief presenter biography.  We'll show this someday
     </div>
+    <%= error_tag(:profile, :bio) %>
   </div>
 
   <div class="actions">

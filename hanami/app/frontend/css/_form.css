@@ -26,6 +26,10 @@
 
     .hint { grid-column: 2; }
     .actions { grid-column: 2; }
+    .errors {
+      grid-column: 2;
+      color: var(--error-red);
+    }
 
     > div {
       grid-column: 1/-1;
