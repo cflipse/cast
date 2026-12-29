@@ -16,7 +16,7 @@ module Admin
 
         private
 
-        # we've already validated the user is presentj
+        # we've already validated the user is present
         def require_admin(request, response)
           return if request.env["warden"].user.admin
 

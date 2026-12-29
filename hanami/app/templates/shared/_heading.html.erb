@@ -9,10 +9,10 @@
 
   <span>
     <% if current_user %>
-      <span>
+      <%= link_to routes.path(:edit_profile) do %>
         <i class="bi bi-person-fill"></i>
         <%= current_user.display_name %>
-      </span>
+      <% end %>
       <%= link_to "logout", routes.path(:auth_logout) %>
     <% else %>
       <%= link_to "login", routes.path(:auth_login) %>

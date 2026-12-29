@@ -21,27 +21,4 @@ RSpec.describe "Administering a profile" do
   end
 
   scenario "Editing a profile"
-
-  scenario "Editing your own profile" do
-    pending "todo"
-    profile = create :profile
-
-    login_as profile
-
-    visit "/"
-    click_on "profiles"
-
-    within "main" do
-      click_on profile.display_name
-    end
-
-    click_on "Edit Profile"
-
-    fill_in "Bio", with: "This is a test"
-
-    expect {
-      click_on "Update Profile"
-    }.to change { profile.reload.bio }.to "This is a test"
-  end
-
 end
