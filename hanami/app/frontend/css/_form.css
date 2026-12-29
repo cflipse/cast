@@ -10,10 +10,19 @@
     label {
       font-weight: bold;
       text-align: end;
-      padding-top: 
+      padding: 4px;
     }
 
+    button, .btn,
+    input, textarea { padding: 4px; }
+
     textarea { field-sizing: initial; }
+
+    textarea[readonly],
+    input[readonly] {
+      background: #eee;
+      color: #333;
+    }
 
     .hint { grid-column: 2; }
     .actions { grid-column: 2; }
