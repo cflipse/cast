@@ -53,6 +53,7 @@
     :last-child {
       flex-grow: 1;
       text-align: end;
+      > * { margin-left: var(--spacing); }
     }
   }
 
