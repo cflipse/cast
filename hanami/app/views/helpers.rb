@@ -8,6 +8,14 @@ module Cast
     module Helpers
       # Add your view helpers here
 
+      def error_tag(*)
+        messages = request.params.errors.dig(*)
+        return unless messages
+
+        tag.div(messages.join(", "), class: "errors")
+      end
+
+
       def vite_client_tag
         return unless ViteRuby.instance.dev_server_running?
 

@@ -14,7 +14,7 @@ RSpec.feature "guests viewing an episode" do
     expect(page).to have_selector("audio[src='#{episode.audio_url}']")
   end
 
-  scenario "guests don't see pending episodes" do
+  scenario "guests don't see pending episodes", :db do
     tomorrow = Date.today + 1
 
     podcast = Factory[:podcast]
@@ -24,7 +24,7 @@ RSpec.feature "guests viewing an episode" do
     expect(page).not_to have_text(episode.name)
   end
 
-  scenario "view an episode by slug or uuid" do
+  scenario "view an episode by slug or uuid", :db do
     podcast = Factory[:podcast]
     episode = Factory[:episode, :published, podcast:, slugs: ["slug-the-first", "slug-the-last"]]
 

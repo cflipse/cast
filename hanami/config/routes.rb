@@ -10,7 +10,10 @@ module Cast
 
     get "/up", to: "health.show"
 
+    resource :profile, only: %i[edit update]
+
     slice :admin, at: "/admin" do
+      resources :profiles, only: %i[create index new]
     end
 
     slice :auth, at: "/auth" do
@@ -19,5 +22,7 @@ module Cast
       get "/failure", to: "failure.index"
       get "/logout", to: "logout.index", as: :logout
     end
+    get "/profiles/:id/edit", to: "profiles.edit"
+    patch "/profile/:id", to: "profile.update"
   end
 end

@@ -5,6 +5,11 @@ require "capybara/rspec"
 Capybara.app = Hanami.app
 
 RSpec.configure do |config|
-  config.after(type: :request) { Capybara.reset_session! }
-  config.after(type: :feature) { Capybara.reset_session! }
+  config.before(:suite) { Hanami.app.start :warden }
+  config.include Warden::Test::Helpers, type: :feature
+
+  config.after(type: :feature) do
+    Capybara.reset_session!
+    Warden.test_reset!
+  end
 end

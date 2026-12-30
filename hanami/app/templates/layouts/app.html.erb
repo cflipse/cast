@@ -12,28 +12,18 @@
     <%= vite_client_tag %>
   </head>
   <body>
-    <header id="heading">
-      <h1><a href="/">cast.athas.org</a>
-    </header>
 
-    <nav id="sitenav">
-      <%= link_to "burnt world of athas", "https://athas.org" %>
-      <%= link_to "arena", "https://arena.athas.org" %>
-      <%= link_to "podcasts", "/" %>
-
-      <span>
-        <% if current_user %>
-          <i class="bi bi-person-fill"></i>
-          <%= current_user.display_name %>
-          <%= link_to "logout", routes.path(:auth_logout) %>
-        <% else %>
-          <%= link_to "login", routes.path(:auth_login) %>
-        <% end %>
-      </span>
-    </nav>
-
+    <%= render "shared/heading" %>
     <main>
       <%= yield %>
     </main>
+
+    <footer>
+      <% if current_user&.admin %>
+        <%= link_to routes.path(:new_admin_profile), class: "icon-link" do %>
+          <i class="bi-person"></i> New Profile
+        <% end %>
+      <% end %>
+    </footer>
   </body>
 </html>

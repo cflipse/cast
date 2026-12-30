@@ -1,0 +1,14 @@
+:root {
+  --header-color: #9c0000;
+  --header-fonts: Packard Antique, Georgia, Cambria, Times, serif;
+  --sand: #dec897;
+  --menu-gradient: linear-gradient(var(--sand), #806529);
+  --darksand: #c9b382;
+  --spacing: 1rem;
+  --flow: 2.5rem;
+  --error-red: #9c0000;
+
+  --border: var(--header-color);
+  --border-radius: 0.25rem;
+}
+

@@ -9,6 +9,10 @@ Factory.define :profile do |f|
   f.roles { [] }
 
   f.timestamps
+
+  f.trait :admin do |x|
+    x.admin  true
+  end
 end
 
 Factory.define :podcast_host do |f|
