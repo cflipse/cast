@@ -98,3 +98,12 @@
     }
   }
 }
+
+@layer components {
+  .profile {
+    border: 2px solid var(--border);
+
+    padding: calc(var(--spacing) / 2);
+    border-radius: var(--border-radius);
+  }
+}

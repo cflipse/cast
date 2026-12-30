@@ -27,7 +27,9 @@ RSpec.describe Cast::Actions::Profile::Update do
       response = subject.call(params.merge(profile: {}))
 
       expect(response.status).to eq 422
+      page = Capybara.string(response.body.join)
 
+      expect(page).to have_field("Display name")
     end
   end
 end

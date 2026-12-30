@@ -1,5 +1,8 @@
 <h1>Edit your profile</h1>
 
+
+<%= render "profile", profile: %>
+
 <%= form_for :profile, routes.path(:profile), method: :patch do |f| %>
 
   <div>

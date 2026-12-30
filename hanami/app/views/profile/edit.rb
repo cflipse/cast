@@ -8,7 +8,7 @@ module Cast
           "relations.profiles"
         ]
 
-        expose :profile
+        decorate :profile
       end
     end
   end
