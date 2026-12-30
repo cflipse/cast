@@ -1,7 +1,6 @@
-RSpec.describe "Administering a profile" do
-  scenario "create a new profile", :db, type: :feature do
+RSpec.describe "Administering a profile", type: :feature do
+  scenario "create a new profile" do
     login_as Factory[:profile, :admin]
-
     visit "/"
 
     click_on "New Profile"
@@ -15,7 +14,11 @@ RSpec.describe "Administering a profile" do
 
     fill_in "Bio", with: Faker::Lorem.paragraphs(number: 2).join("\n")
 
-    click_on "Create Profile"
+    profiles = Hanami.app["relations.profiles"]
+
+    expect {
+      click_on "Create Profile"
+    }.to change { profiles.count }.by 1
 
     expect(page).to have_content("Created profile for #{display_name}")
   end

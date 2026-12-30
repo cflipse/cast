@@ -6,7 +6,6 @@ RSpec.describe Admin::Actions::Profiles::Create do
   let(:current_user) { Factory.build(:profile, :admin) }
   let(:warden) { instance_double Warden::Proxy, user: current_user }
 
-
   it "works" do
     response = subject.call(params)
     expect(response.location).to eq "/admin/profiles"
