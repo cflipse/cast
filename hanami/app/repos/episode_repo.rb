@@ -13,8 +13,11 @@ module Cast
         root.published.latest.where(podcast_id:).to_a
       end
 
-      def find(id)
-        root.published.by_uuid_or_slug(id).one!
+      def find(podcast_id, id)
+        root.published.where(podcast_id:)
+          .by_uuid_or_slug(id).one!
+      rescue ROM::TupleCountMismatchError
+        raise Errors::EpisodeNotFound
       end
 
       # Create a new Episode

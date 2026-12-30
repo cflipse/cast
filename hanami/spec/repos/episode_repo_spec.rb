@@ -33,17 +33,31 @@ RSpec.describe Cast::Repos::EpisodeRepo, :db do
       episode = Factory[:episode, uuid:]
       Factory[:episode]
 
-      expect(repo.find(uuid).name).to eq episode.name
+      expect(repo.find(episode.podcast_id, uuid).name).to eq episode.name
     end
 
     it "loads an episode by slug" do
       episode = Factory[:episode, slugs: ["test-one"]]
-      expect(repo.find("test-one").name).to eq episode.name
+      expect(repo.find(episode.podcast_id, "test-one").name).to eq episode.name
     end
 
     it "loads an episode by an old slug" do
       episode = Factory[:episode, slugs: ["test-one", "lost-to-time"]]
-      expect(repo.find("lost-to-time").name).to eq episode.name
+      expect(repo.find(episode.podcast_id, "lost-to-time").name).to eq episode.name
+    end
+
+    it "raises a not found error for missed lookups" do
+      expect {
+        expect(repo.find(SecureRandom.uuid, "random"))
+      }.to raise_error Cast::Errors::EpisodeNotFound
+    end
+
+    it "returns nil when given the wrong podcast" do
+      episode = Factory[:episode, slugs: ["test-one"]]
+
+      expect {
+        repo.find(SecureRandom.uuid, episode.id)
+      }.to raise_error Cast::Errors::EpisodeNotFound
     end
   end
 

@@ -14,8 +14,8 @@ module Cast
           podcast_repo.by_slug(podcast_id)
         end
 
-        decorate :episode do |id:|
-          episode_repo.find(id)
+        decorate :episode do |podcast, id:|
+          episode_repo.find(podcast.id, id)
         end
       end
     end
