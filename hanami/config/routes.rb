@@ -22,7 +22,5 @@ module Cast
       get "/failure", to: "failure.index"
       get "/logout", to: "logout.index", as: :logout
     end
-    get "/profiles/:id/edit", to: "profiles.edit"
-    patch "/profile/:id", to: "profile.update"
   end
 end
