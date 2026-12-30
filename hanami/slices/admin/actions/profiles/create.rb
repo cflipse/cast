@@ -13,7 +13,7 @@ module Admin
         params do
           required(:profile).hash do
             required(:display_name).filled(:string)
-            required(:login).filled(:string, format?: /^[:a-zA-Z0-9_-]+$/)
+            required(:login).filled(:string, format?: /^[\.a-zA-Z0-9_-]+$/)
             required(:email).filled(:string, format?: /\w+@\w+/)
             optional(:bio).maybe(:string)
           end
